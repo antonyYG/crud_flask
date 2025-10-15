@@ -1,0 +1,16 @@
+<nav class="navbar bg-light">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <a href="/" class="navbar-brand">
+            <img class="logo" src="{{ url_for('static', filename ='assets/imgs/images.png') }}"
+                alt="Logo web developer Urian Viera">
+        </a>
+        
+        {% if session.get('logged_in') %}
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</nav>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <script src="https://kit.fontawesome.com/414a621bcc.js" crossorigin="anonymous"></script>
+    <link rel="shortcut icon" href="{{url_for('static', filename ='assets/imgs/favicon.png')}}" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background: white;
+            padding: 2.5rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            width: 450px; /* Ancho aumentado */
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 1.2rem;
+            border: 1.8px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 0;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: gray;
+        }
+
+        p.msg {
+            color: #d93025; /* rojo de error */
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        /* Estilo para el botón de registro */
+        .btn-registro {
+            margin-top: 15px;
+            background-color: #28a745;
+        }
+
+        .btn-registro:hover {
+            background-color: #218838;
+        }
+    </style>
+
+    <script>
+        function validarLogin() {
+            const usuario = document.getElementById('usuario').value.trim();
+            const clave = document.getElementById('clave').value.trim();
+            if (!usuario || !clave) {
+                alert('Por favor, ingrese usuario y contraseña');
+                return false; // No envía el formulario
+            }
+            return true; // Envía formulario si pasa validación
+        }
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <img class="logo mb-4" src="{{ url_for('static', filename ='assets/imgs/images.png') }}">
+        <h2>Iniciar Sesión</h2>
+        {% if msg %}
+            <p class="msg">{{ msg }}</p>
+        {% endif %}
+        <form action="{{ url_for('login') }}" method="POST" onsubmit="return validarLogin()">
+            <label for="usuario"><i class="fa-solid fa-users"></i> Email:</label>
+            <input type="email" id="usuario" name="usuario" placeholder="Ingrese su usuario" />
+            
+            <label for="clave"><i class="fa-solid fa-shield-halved"></i> Contraseña:</label>
+            <input type="password" id="clave" name="clave" placeholder="Ingrese su contraseña" />
+            
+            <button type="submit">Entrar</button>
+        </form>
+
+        <!-- Botón para ir a registro -->
+        <button class="btn-registro" onclick="window.location.href='{{ url_for('registro') }}'">
+            Crear una cuenta
+        </button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
